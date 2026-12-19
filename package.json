@@ -18,7 +18,8 @@
   "license": "MIT",
   "name": "openarch",
   "overrides": {
-    "image-size": "2.0.4"
+    "image-size": "2.0.4",
+    "minimatch": "^11.0.10"
   },
   "private": true,
   "scripts": {

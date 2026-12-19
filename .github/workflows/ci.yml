@@ -33,7 +33,12 @@ jobs:
       - name: Build docs site (smoke)
         run: node scripts/build-docs.mjs
       - name: Docker build (smoke)
-        run: docker build -t openarch-ci --target runtime . || echo "docker not available on runner type - tolerated"
+        run: |
+          if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+            docker build -t openarch-ci --target runtime .
+          else
+            echo "docker not available on runner type - tolerated"
+          fi
       - name: Enforce bundle budget
         run: |
           node --input-type=module -e "
