@@ -88,6 +88,7 @@ docker compose up --build
 ```
 
 The app and API are available at <http://localhost:8080>, with data in the `openarch-data` volume.
+The runtime container runs as non-root `node` (`1000:1000`); `docker-compose.yml` includes a one-shot init step that aligns `/app/data` ownership when upgrading from older root-running containers (for standalone `docker run` volumes or bind mounts, ensure `/app/data` is owned by `1000:1000`).
 
 ## AI agents (MCP)
 
