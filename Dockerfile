@@ -2,14 +2,14 @@
 # OpenArch self-hosted server: build the web app, serve it from Fastify.
 # Usage: docker build -t openarch . && docker run -p 8080:8080 -v openarch-data:/app/data openarch
 
-FROM node:22.23.4-alpine AS build
+FROM node:22.24.0-alpine AS build
 WORKDIR /app
 COPY --parents package.json package-lock.json apps/*/package.json packages/*/package.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM node:22.23.4-alpine AS runtime
+FROM node:22.24.0-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
