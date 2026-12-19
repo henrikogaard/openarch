@@ -10,6 +10,8 @@ mode, Chromium) or connect a Git repository.
 docker compose up          # server on :8080 with a persistent volume
 ```
 
+The container runs as non-root `USER node` (`1000:1000`). `docker-compose.yml` runs a one-shot `openarch-init` step (`chown -R 1000:1000 /app/data`) so existing `openarch-data` volumes from older root-running containers upgrade cleanly; for standalone `docker run` mounts, ensure `/app/data` is owned by `1000:1000`.
+
 First boot with auth required **prints a one-time owner token** in the logs —
 copy it, log in, then mint named tokens for people (Settings → People &
 tokens) or send invite links. All configuration lives in
